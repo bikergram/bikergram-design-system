@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BikerGram — Design System & Brand Board</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--type-body-md-size);
+      line-height: var(--type-body-md-lh);
+      -webkit-font-smoothing: antialiased;
+      padding: 40px 16px 60px;
+    }
+
+    .container {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    /* Header Card */
+    .header-card {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .badge-row {
+      display: flex;
+      gap: var(--space-sm);
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-family: var(--font-body);
+      font-size: var(--type-body-sm-size);
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+      border: 1px solid var(--outline);
+      border-radius: var(--radius-lg);
+      padding: 4px 12px;
+    }
+
+    .headline-display {
+      font-family: var(--font-display);
+      font-size: var(--type-headline-display-size);
+      font-weight: var(--type-headline-display-weight);
+      line-height: var(--type-headline-display-lh);
+      letter-spacing: var(--type-headline-display-tracking);
+      color: var(--on-surface);
+    }
+
+    .header-desc {
+      font-family: var(--font-body);
+      font-size: var(--type-body-md-size);
+      line-height: var(--type-body-md-lh);
+      color: var(--on-surface-variant);
+      max-width: 720px;
+    }
+
+    /* Section Containers */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-lg);
+    }
+
+    .section-card {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .full-width {
+      grid-column: 1 / -1;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid var(--outline);
+      padding-bottom: 16px;
+    }
+
+    .headline-lg {
+      font-family: var(--font-display);
+      font-size: var(--type-headline-lg-size);
+      font-weight: var(--type-headline-lg-weight);
+      line-height: var(--type-headline-lg-lh);
+      letter-spacing: var(--type-headline-lg-tracking);
+    }
+
+    .headline-md {
+      font-family: var(--font-display);
+      font-size: var(--type-headline-md-size);
+      font-weight: var(--type-headline-md-weight);
+      line-height: var(--type-headline-md-lh);
+      letter-spacing: var(--type-headline-md-tracking);
+    }
+
+    .section-meta {
+      font-size: 12px;
+      color: var(--on-surface-muted);
+    }
+
+    /* Color Swatches */
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .swatch-card {
+      background-color: var(--surface-container);
+      border: 1px solid var(--outline);
+      border-radius: 24px;
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .swatch-preview {
+      height: 60px;
+      border-radius: 16px;
+      border: 1px solid var(--outline);
+      display: flex;
+      align-items: flex-end;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-family: monospace;
+    }
+
+    .swatch-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 0 4px 4px;
+    }
+
+    .token-name {
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    .token-role {
+      font-size: 12px;
+      color: var(--on-surface-subtle);
+    }
+
+    /* Typography Scale */
+    .type-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .type-row {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: var(--space-lg);
+      align-items: center;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .type-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .type-specs {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .type-spec-detail {
+      font-size: 12px;
+      color: var(--on-surface-subtle);
+      font-family: monospace;
+    }
+
+    /* Components & Interactive States */
+    .component-box {
+      background-color: var(--surface-container);
+      border: 1px solid var(--outline);
+      border-radius: 24px;
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-body);
+      font-size: var(--type-body-sm-size);
+      font-weight: 500;
+      border-radius: var(--radius-lg);
+      padding: 11px 18px;
+      height: 40px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition-default);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--on-surface-variant);
+    }
+
+    .btn-outline {
+      background-color: #FFFFFF0D;
+      color: var(--on-surface);
+      font-family: var(--font-display);
+      font-size: var(--type-label-lg-size);
+      font-weight: var(--type-label-lg-weight);
+      line-height: var(--type-label-lg-lh);
+      border-radius: var(--radius-lg);
+      padding: 13px 30px;
+      height: 51px;
+      border: 1px solid #FFFFFF29;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition-default);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--outline-variant);
+    }
+
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--on-surface-variant);
+      font-family: var(--font-body);
+      font-size: var(--type-label-md-size);
+      font-weight: var(--type-label-md-weight);
+      border-radius: 0px;
+      padding: 10px 24px;
+      border: 1px dashed var(--outline-variant);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition-default);
+    }
+
+    .btn-ghost:hover {
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+
+    .input-demo {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--type-caption-size);
+      letter-spacing: var(--type-caption-tracking);
+      border-radius: 40px;
+      padding: 8px 14px;
+      border: 1px solid var(--outline);
+      outline: none;
+      width: 220px;
+      transition: var(--transition-default);
+    }
+
+    .input-demo::placeholder {
+      color: var(--on-surface-subtle);
+    }
+
+    .surface-card-demo {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--type-label-md-size);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      border: 1px solid var(--outline);
+    }
+
+    .text-link {
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      font-size: var(--type-label-md-size);
+      font-weight: var(--type-label-md-weight);
+      transition: var(--transition-default);
+    }
+
+    .text-link:hover {
+      color: var(--on-surface);
+    }
+
+    /* Shapes & Radii */
+    .shape-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+
+    .shape-item {
+      background-color: var(--surface-container);
+      border: 1px solid var(--outline);
+      height: 82px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    /* Spacing Scale */
+    .spacing-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .spacing-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .spacing-label {
+      width: 115px;
+      font-size: 12px;
+      font-family: monospace;
+      color: var(--on-surface-variant);
+    }
+
+    .spacing-bar {
+      height: 12px;
+      background-color: var(--on-surface);
+      border-radius: 4px;
+    }
+
+    /* Elevation Steps */
+    .elevation-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .elevation-step {
+      padding: 14px 20px;
+      border-radius: 20px;
+      border: 1px solid var(--outline);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Do's & Don'ts */
+    .rules-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .rule-box {
+      background-color: var(--surface-container);
+      border: 1px solid var(--outline);
+      border-radius: 24px;
+      padding: 20px;
+    }
+
+    .rule-box h3 {
+      font-family: var(--font-display);
+      font-size: var(--type-headline-md-size);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .rule-box ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      color: var(--on-surface-variant);
+      font-size: 14px;
+    }
+
+    .rule-box li::before {
+      content: "• ";
+      color: var(--on-surface-subtle);
+    }
+
+    @media (max-width: 810px) {
+      .bento-grid, .rules-grid, .shape-grid {
+        grid-template-columns: 1fr;
+      }
+      .type-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .headline-display {
+        font-size: var(--type-headline-display-mobile-size);
+        line-height: var(--type-headline-display-mobile-lh);
+      }
+      .headline-lg {
+        font-size: var(--type-headline-lg-mobile-size);
+        line-height: var(--type-headline-lg-mobile-lh);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- HEADER -->
+    <header class="header-card">
+      <div class="badge-row">
+        <span class="badge">version: alpha</span>
+        <span class="badge">prd-sparkle-hub.vercel.app</span>
+        <span class="badge">Monochrome Dark UI</span>
+      </div>
+      <h1 class="headline-display">BikerGram Design System</h1>
+      <p class="header-desc">
+        Discover motorcycle communities, explore incredible destinations, find riding clubs and connect with the biking ecosystem across Andhra Pradesh and Telangana. Built on Near Black (#000000) with White (#FFFFFF) text, Host Grotesk &amp; DM Sans typography, flat tonal surfaces, and 48px corners.
+      </p>
+    </header>
+
+    <!-- COLORS -->
+    <section class="section-card full-width">
+      <div class="section-header">
+        <h2 class="headline-lg">Color Tokens</h2>
+        <span class="section-meta">14 roles • Contrast-driven monochrome palette</span>
+      </div>
+      <div class="color-grid">
+        <div class="swatch-card">
+          <div class="swatch-preview" style="background: #000000; color: #FFFFFF;">#000000</div>
+          <div class="swatch-info">
+            <span class="token-name">background / surface</span>
+            <span class="token-role">Page background (--bg)</span>
+          </div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-preview" style="background: #050505; color: #FFFFFF;">#050505</div>
+          <div class="swatch-info">
+            <span class="token-name">surface-container-low</span>
+            <span class="token-role">Raised areas (Step 1)</span>
+          </div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-preview" style="background: #0A0A0A; color: #FFFFFF;">#0A0A0A</div>
+          <div class="swatch-info">
+            <span class="token-name">surface-container</span>
+            <span class="token-role">Cards &amp; panels (--bg-dark)</span>
+          </div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-preview" style="background: #121212; color: #FFFFFF;">#121212</div>
+          <div class="swatch-info">
+            <span class="token-name">surface-container-high</span>
+            <span class="token-role">Hover &amp; pressed fills (--surface-2)</span>
+          </div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-preview" style="background: #FFFFFF; color: #0F0F0F;">#FFFFFF</div>
+          <div class="swatch-info">
+            <span class="token-name">on-surface / primary</span>
+            <span class="token-role">Primary text &amp; CTA fill (--text)</span>
+          </div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-preview" style="background: #DEDEDE; color: #0F0F0F;">#DEDEDE</div>
+          <div class="swatch-info">
+            <span class="token-name">on-surface-variant</span>
+            <span class="token-role">Secondary text (--text-2)</span>
+          </div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-preview" style="background: #AAAAAA; color: #000000;">#AAAAAA</div>
+          <div class="swatch-info">
+            <span class="token-name">on-surface-muted</span>
+            <span class="token-role">Muted text &amp; metadata</span>
+          </div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-preview" style="background: #858585; color: #000000;">#858585</div>
+          <div class="swatch-info">
+            <span class="token-name">on-surface-subtle</span>
+            <span class="token-role">Subtle text &amp; placeholders (--muted)</span>
+          </div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-preview" style="background: #0F0F0F; color: #FFFFFF;">#0F0F0F</div>
+          <div class="swatch-info">
+            <span class="token-name">on-primary</span>
+            <span class="token-role">Text &amp; icons on primary</span>
+          </div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-preview" style="background: rgba(255,255,255,0.08); color: #FFFFFF;">#FFFFFF14</div>
+          <div class="swatch-info">
+            <span class="token-name">overlay</span>
+            <span class="token-role">8% White translucent card fill</span>
+          </div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-preview" style="background: rgba(0,0,0,0.88); color: #FFFFFF;">#000000E0</div>
+          <div class="swatch-info">
+            <span class="token-name">overlay-strong</span>
+            <span class="token-role">88% Near Black overlay</span>
+          </div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-preview" style="background: rgba(255,255,255,0.2); color: #FFFFFF;">#FFFFFF33</div>
+          <div class="swatch-info">
+            <span class="token-name">outline</span>
+            <span class="token-role">20% White borders (--line)</span>
+          </div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-preview" style="background: rgba(255,255,255,0.12); color: #FFFFFF;">#FFFFFF1F</div>
+          <div class="swatch-info">
+            <span class="token-name">outline-variant</span>
+            <span class="token-role">12% White secondary dividers</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TYPOGRAPHY -->
+    <section class="section-card full-width">
+      <div class="section-header">
+        <h2 class="headline-lg">Typography Scale</h2>
+        <span class="section-meta">Host Grotesk • DM Sans</span>
+      </div>
+      <div class="type-list">
+        <div class="type-row">
+          <div class="type-specs">
+            <span class="token-name">headline-display</span>
+            <span class="type-spec-detail">Host Grotesk • 56px (40px mob)</span>
+            <span class="type-spec-detail">400 • LH 1.0 • -0.03em</span>
+          </div>
+          <div class="headline-display">Ride across AP &amp; Telangana</div>
+        </div>
+
+        <div class="type-row">
+          <div class="type-specs">
+            <span class="token-name">headline-lg</span>
+            <span class="type-spec-detail">Host Grotesk • 36px (30px mob)</span>
+            <span class="type-spec-detail">400 • LH 1.1 • -0.03em</span>
+          </div>
+          <div class="headline-lg">Riding clubs &amp; destinations</div>
+        </div>
+
+        <div class="type-row">
+          <div class="type-specs">
+            <span class="token-name">headline-md</span>
+            <span class="type-spec-detail">Host Grotesk • 20px</span>
+            <span class="type-spec-detail">400 • LH 1.2 • -0.02em</span>
+          </div>
+          <div class="headline-md">Sub-section heading and route card title</div>
+        </div>
+
+        <div class="type-row">
+          <div class="type-specs">
+            <span class="token-name">body-md</span>
+            <span class="type-spec-detail">DM Sans • 16px</span>
+            <span class="type-spec-detail">400 • LH 1.5</span>
+          </div>
+          <div style="font-size: 16px; line-height: 1.5; color: var(--on-surface-variant);">
+            Standard body text set at 16px DM Sans with 1.5 line height for comfortable reading across dark monochrome surfaces.
+          </div>
+        </div>
+
+        <div class="type-row">
+          <div class="type-specs">
+            <span class="token-name">body-sm</span>
+            <span class="type-spec-detail">DM Sans • 12px</span>
+            <span class="type-spec-detail">400 • LH 1.5</span>
+          </div>
+          <div style="font-size: 12px; line-height: 1.5; color: var(--on-surface-muted);">
+            Secondary details, club member counts, and small supporting descriptions.
+          </div>
+        </div>
+
+        <div class="type-row">
+          <div class="type-specs">
+            <span class="token-name">label-lg</span>
+            <span class="type-spec-detail">Host Grotesk • 15px</span>
+            <span class="type-spec-detail">600 • LH 1.5</span>
+          </div>
+          <div style="font-family: var(--font-display); font-size: 15px; font-weight: 600; line-height: 1.5;">
+            Discover Clubs • Large Button &amp; Tab Label
+          </div>
+        </div>
+
+        <div class="type-row">
+          <div class="type-specs">
+            <span class="token-name">label-md</span>
+            <span class="type-spec-detail">DM Sans • 14px</span>
+            <span class="type-spec-detail">400 • LH 1.5</span>
+          </div>
+          <div style="font-size: 14px; font-weight: 400; line-height: 1.5; color: var(--on-surface-variant);">
+            Explore AP Districts • Navigation &amp; Ghost Control Label
+          </div>
+        </div>
+
+        <div class="type-row">
+          <div class="type-specs">
+            <span class="token-name">label-sm</span>
+            <span class="type-spec-detail">DM Sans • 13px</span>
+            <span class="type-spec-detail">700 • LH 1.5</span>
+          </div>
+          <div style="font-size: 13px; font-weight: 700; line-height: 1.5;">
+            VERIFIED CLUB • SMALL BOLD BADGE
+          </div>
+        </div>
+
+        <div class="type-row">
+          <div class="type-specs">
+            <span class="token-name">caption</span>
+            <span class="type-spec-detail">DM Sans • 11px</span>
+            <span class="type-spec-detail">400 • LH 1.5 • 0.14em</span>
+          </div>
+          <div style="font-size: 11px; line-height: 1.5; letter-spacing: 0.14em; color: var(--on-surface-subtle); text-transform: uppercase;">
+            CAPTION • FINE PRINT • SELECT LANGUAGE
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENTO GRID: COMPONENTS & SPACING -->
+    <div class="bento-grid">
+
+      <!-- COMPONENTS & RADII -->
+      <section class="section-card">
+        <div class="section-header">
+          <h2 class="headline-lg">Components &amp; Motion</h2>
+          <span class="section-meta">0.2s–0.25s ease</span>
+        </div>
+
+        <div class="component-box">
+          <span class="token-role">Buttons (Primary, Outline &amp; Ghost)</span>
+          <div class="btn-row">
+            <button class="btn-primary" type="button">Explore Now</button>
+            <button class="btn-outline" type="button">Discover Clubs</button>
+            <button class="btn-ghost" type="button">Explore AP Districts</button>
+          </div>
+        </div>
+
+        <div class="component-box">
+          <span class="token-role">Input Field &amp; Navigation Link</span>
+          <div class="btn-row" style="gap: 20px;">
+            <input class="input-demo" type="text" placeholder="Select language" aria-label="Select language" />
+            <a href="#top" class="text-link">View Riding Routes →</a>
+          </div>
+        </div>
+
+        <div class="surface-card-demo">
+          <div class="headline-md" style="margin-bottom: 6px;">Surface Card (#121212)</div>
+          <div style="color: var(--on-surface-variant); font-size: 14px;">
+            48px radius • 30px padding • 1px solid #FFFFFF33 border • Flat elevation
+          </div>
+        </div>
+
+        <div>
+          <span class="token-role" style="display: block; margin-bottom: 10px;">Corner Radii (5 Measured Shapes)</span>
+          <div class="shape-grid">
+            <div class="shape-item" style="border-radius: 4px;">
+              <span class="token-name">sm</span>
+              <span class="type-spec-detail">4px</span>
+            </div>
+            <div class="shape-item" style="border-radius: 6px;">
+              <span class="token-name">md</span>
+              <span class="type-spec-detail">6px</span>
+            </div>
+            <div class="shape-item" style="border-radius: 48px;">
+              <span class="token-name">lg</span>
+              <span class="type-spec-detail">48px</span>
+            </div>
+            <div class="shape-item" style="border-radius: 100px;">
+              <span class="token-name">xl</span>
+              <span class="type-spec-detail">100px</span>
+            </div>
+            <div class="shape-item" style="border-radius: 9999px;">
+              <span class="token-name">full</span>
+              <span class="type-spec-detail">9999px</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SPACING & ELEVATION -->
+      <section class="section-card">
+        <div class="section-header">
+          <h2 class="headline-lg">Spacing &amp; Depth</h2>
+          <span class="section-meta">Flat surface language</span>
+        </div>
+
+        <div class="component-box">
+          <span class="token-role">Spacing Scale (Container max: 1128px • Section gap: 60px)</span>
+          <div class="spacing-list">
+            <div class="spacing-row"><span class="spacing-label">xs (3px)</span><div class="spacing-bar" style="width: 3px;"></div></div>
+            <div class="spacing-row"><span class="spacing-label">sm / gutter (8px)</span><div class="spacing-bar" style="width: 8px;"></div></div>
+            <div class="spacing-row"><span class="spacing-label">md (10px)</span><div class="spacing-bar" style="width: 10px;"></div></div>
+            <div class="spacing-row"><span class="spacing-label">margin (16px)</span><div class="spacing-bar" style="width: 16px;"></div></div>
+            <div class="spacing-row"><span class="spacing-label">lg (24px)</span><div class="spacing-bar" style="width: 24px;"></div></div>
+            <div class="spacing-row"><span class="spacing-label">xl / section (60px)</span><div class="spacing-bar" style="width: 60px;"></div></div>
+          </div>
+        </div>
+
+        <div class="elevation-stack">
+          <span class="token-role">Tonal Surface Steps (No drop shadows • 1px #FFFFFF33)</span>
+          <div class="elevation-step" style="background: #000000;">
+            <span class="token-name">Level 0 • background</span>
+            <span class="type-spec-detail">#000000</span>
+          </div>
+          <div class="elevation-step" style="background: #050505;">
+            <span class="token-name">Level 1 • surface-container-low</span>
+            <span class="type-spec-detail">#050505</span>
+          </div>
+          <div class="elevation-step" style="background: #0A0A0A;">
+            <span class="token-name">Level 2 • surface-container</span>
+            <span class="type-spec-detail">#0A0A0A</span>
+          </div>
+          <div class="elevation-step" style="background: #121212;">
+            <span class="token-name">Level 3 • surface-container-high</span>
+            <span class="type-spec-detail">#121212</span>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- DO'S & DON'TS -->
+    <section class="section-card full-width">
+      <div class="section-header">
+        <h2 class="headline-lg">System Guidelines</h2>
+        <span class="section-meta">Do’s &amp; Don’ts</span>
+      </div>
+      <div class="rules-grid">
+        <div class="rule-box">
+          <h3>Do</h3>
+          <ul>
+            <li>Use #000000 for the page and lift surfaces in small steps: #050505, #0A0A0A, #121212.</li>
+            <li>Keep text in 4 levels: #FFFFFF, #DEDEDE, #AAAAAA, #858585.</li>
+            <li>Set headlines in Host Grotesk with tight tracking (-0.03em).</li>
+            <li>Reuse the measured spacing steps (8px, 10px, 24px) and 48px corners on most elements.</li>
+          </ul>
+        </div>
+        <div class="rule-box">
+          <h3>Don’t</h3>
+          <ul>
+            <li>Don’t add drop shadows for depth; use tonal surfaces and #FFFFFF33 borders.</li>
+            <li>Don’t introduce new font families beyond Host Grotesk and DM Sans.</li>
+            <li>Don’t add saturated accent colors; the measured palette is almost entirely neutral.</li>
+            <li>Don’t make interface transitions slower than 0.25s.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</body>
+</html>

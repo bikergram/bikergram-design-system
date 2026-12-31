@@ -1,0 +1,108 @@
+/* BikerGram Design Tokens
+ * Measured from prd-sparkle-hub.vercel.app (version: alpha)
+ */
+
+:root {
+  /* Color Tokens (14 roles) */
+  --background: #000000;
+  --surface: #000000;
+  --surface-container-low: #050505;
+  --surface-container: #0A0A0A;
+  --surface-container-high: #121212;
+  --on-surface: #FFFFFF;
+  --on-background: #FFFFFF;
+  --on-surface-variant: #DEDEDE;
+  --on-surface-muted: #AAAAAA;
+  --on-surface-subtle: #858585;
+  --overlay: #FFFFFF14;
+  --overlay-strong: #000000E0;
+  --outline: #FFFFFF33;
+  --outline-variant: #FFFFFF1F;
+  --primary: #FFFFFF;
+  --on-primary: #0F0F0F;
+
+  /* Measured CSS Aliases */
+  --bg: #000000;
+  --bg-dark: #0A0A0A;
+  --surface-2: #121212;
+  --text: #FFFFFF;
+  --text-2: #DEDEDE;
+  --muted: #858585;
+  --line: #FFFFFF33;
+
+  /* Typography Families */
+  --font-display: 'Host Grotesk', 'Host Grotesk Placeholder', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+
+  /* Typography Scale - Desktop */
+  --type-headline-display-size: 56px;
+  --type-headline-display-weight: 400;
+  --type-headline-display-lh: 1;
+  --type-headline-display-tracking: -0.03em;
+
+  --type-headline-lg-size: 36px;
+  --type-headline-lg-weight: 400;
+  --type-headline-lg-lh: 1.1;
+  --type-headline-lg-tracking: -0.03em;
+
+  --type-headline-md-size: 20px;
+  --type-headline-md-weight: 400;
+  --type-headline-md-lh: 1.2;
+  --type-headline-md-tracking: -0.02em;
+
+  --type-body-md-size: 16px;
+  --type-body-md-weight: 400;
+  --type-body-md-lh: 1.5;
+
+  --type-body-sm-size: 12px;
+  --type-body-sm-weight: 400;
+  --type-body-sm-lh: 1.5;
+
+  --type-caption-size: 11px;
+  --type-caption-weight: 400;
+  --type-caption-lh: 1.5;
+  --type-caption-tracking: 0.14em;
+
+  --type-label-lg-size: 15px;
+  --type-label-lg-weight: 600;
+  --type-label-lg-lh: 1.5;
+
+  --type-label-md-size: 14px;
+  --type-label-md-weight: 400;
+  --type-label-md-lh: 1.5;
+
+  --type-label-sm-size: 13px;
+  --type-label-sm-weight: 700;
+  --type-label-sm-lh: 1.5;
+
+  /* Typography Scale - Mobile */
+  --type-headline-display-mobile-size: 40px;
+  --type-headline-display-mobile-lh: 1;
+
+  --type-headline-lg-mobile-size: 30px;
+  --type-headline-lg-mobile-lh: 1.1;
+
+  /* Shapes / Radii */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 48px;
+  --radius-xl: 100px;
+  --radius-full: 9999px;
+
+  /* Spacing (Measured Steps) */
+  --space-xs: 3px;
+  --space-sm: 8px;
+  --space-md: 10px;
+  --space-margin: 16px;
+  --space-lg: 24px;
+  --space-xl: 60px;
+  --space-section: 60px;
+  --container-max: 1128px;
+  --gutter: 8px;
+
+  /* Motion */
+  --transition-fast: 0.2s;
+  --transition-duration: 0.25s;
+  --transition-easing: cubic-bezier(0.44, 0, 0.56, 1);
+  --transition-default: all 0.25s cubic-bezier(0.44, 0, 0.56, 1);
+}
